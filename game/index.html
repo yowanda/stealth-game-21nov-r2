@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightshade — The Ember Gallery Heist</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #07080f; color: #e8eaf2; font-family: "Segoe UI", Verdana, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+  header { width: 960px; max-width: 96vw; display: flex; justify-content: space-between; align-items: baseline; padding: 14px 4px 8px; }
+  header h1 { font-size: 22px; letter-spacing: 2px; color: #ffd43b; }
+  header h1 span { color: #69db7c; font-size: 14px; letter-spacing: 1px; }
+  #hud { width: 960px; max-width: 96vw; display: flex; gap: 18px; align-items: center; background: #12141f; border: 1px solid #2a2e40; border-radius: 8px; padding: 8px 14px; font-size: 15px; }
+  #hud .stat b { color: #ffd43b; }
+  #hud-level { color: #a5d8ff; font-weight: 600; }
+  #hud-lives { color: #ff8787; letter-spacing: 2px; }
+  #hud-score { margin-left: auto; font-weight: 700; }
+  .alarm { color: #ff6b6b; font-weight: 800; min-width: 130px; text-align: right; }
+  .alarm.on { animation: blink 0.5s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0.25; } }
+  #stage { position: relative; width: 960px; max-width: 96vw; margin-top: 10px; }
+  canvas { width: 100%; height: auto; display: block; border: 1px solid #2a2e40; border-radius: 8px; background: #14161f; cursor: crosshair; }
+  #banner { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: rgba(10,12,22,0.85); border: 1px solid #3a3f55; padding: 6px 14px; border-radius: 20px; font-size: 14px; color: #ffd43b; pointer-events: none; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; }
+  #banner:empty { display: none; }
+  #overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: rgba(5,6,14,0.82); border-radius: 8px; padding: 24px; }
+  #overlay.hidden { display: none; }
+  #overlay-title { font-size: 34px; letter-spacing: 3px; color: #ffd43b; margin-bottom: 14px; }
+  #overlay-text { font-size: 16px; line-height: 1.7; color: #dfe3ef; max-width: 640px; }
+  #overlay-btn { margin-top: 22px; font-size: 18px; font-weight: 700; padding: 12px 28px; border: none; border-radius: 8px; background: #ffd43b; color: #1a1a2e; cursor: pointer; }
+  #overlay-btn:hover { background: #ffe066; }
+  #hint { width: 960px; max-width: 96vw; padding: 10px 4px 16px; font-size: 14px; color: #9aa3b8; line-height: 1.6; }
+  #hint b { color: #e8eaf2; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌙 NIGHTSHADE <span>— THE EMBER GALLERY HEIST</span></h1>
+</header>
+<div id="hud">
+  <span id="hud-level">Level 1 — The Ember Gallery</span>
+  <span class="stat"><b id="hud-shards">◆ 0/3</b></span>
+  <span class="stat"><b id="hud-pebbles">● 5</b></span>
+  <span id="hud-lives">♥♥♥</span>
+  <span id="hud-score">Score 0</span>
+  <span id="hud-alarm" class="alarm"></span>
+</div>
+<div id="stage">
+  <canvas id="game" width="960" height="600"></canvas>
+  <div id="banner"></div>
+  <div id="overlay" class="hidden">
+    <div id="overlay-title"></div>
+    <div id="overlay-text"></div>
+    <button id="overlay-btn"></button>
+  </div>
+</div>
+<div id="hint"><b>Move</b> WASD / arrows · <b>Sneak</b> hold Shift (silent) · <b>Throw pebble</b> click / Space · <b>Hide</b> in dark bushes · <b>Pause</b> P · <b>Restart</b> R · <b>Mute</b> M — Running is loud; guards hear footsteps and investigate pebble clinks. Break line of sight to lose them.</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
